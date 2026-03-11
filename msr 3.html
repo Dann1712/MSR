@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSR | Fashion & Talent Syndicate</title>
+    
+    <!-- Tailwind CSS para el diseño responsivo y utilitario -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes Tipográficas: Playfair para títulos (vogue style) e Inter para cuerpo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        // Configuración de temas personalizados de MSR
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        msrGreen: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e', // Verde principal de acento
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d', // Verde oscuro para fondos de lujo
+                        }
+                    },
+                    fontFamily: {
+                        vogue: ['"Playfair Display"', 'serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Eliminación de barra de scroll para el carrusel de talentos */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Prevenir scroll cuando el modal está abierto */
+        .modal-active { overflow: hidden; }
+        
+        /* Suavizado de scroll global */
+        html { scroll-behavior: smooth; }
+
+        /* Animación personalizada para las tarjetas */
+        .talent-card img { transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .talent-card:hover img { transform: scale(1.1); }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-body antialiased">
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <nav class="w-full py-6 px-6 md:px-12 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-50">
+        <div class="flex items-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl text-gray-300 font-vogue font-bold tracking-[0.2em] uppercase">
+                MSR
+            </h1>
+        </div>
+        <div class="hidden md:flex space-x-10 text-[10px] font-bold text-msrGreen-900 uppercase tracking-[0.3em]">
+            <a href="#inicio" class="hover:text-msrGreen-500 transition-colors">Inicio</a>
+            <a href="#talentos" class="hover:text-msrGreen-500 transition-colors">Talentos</a>
+            <a href="#coleccion" class="hover:text-msrGreen-500 transition-colors">Colección</a>
+            <a href="#contacto" class="hover:text-msrGreen-500 transition-colors">Contacto</a>
+        </div>
+        <button class="bg-msrGreen-900 text-white text-[9px] font-bold py-3 px-8 rounded-full uppercase tracking-widest hover:bg-black transition-all">
+            Suscribirse
+        </button>
+    </nav>
+
+    <!-- SECCIÓN HERO: REVISTA DIGITAL -->
+    <section id="inicio" class="pt-10 pb-20 px-6 md:px-12 max-w-[1600px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Portada Principal -->
+            <div class="lg:col-span-8 relative rounded-[2rem] overflow-hidden shadow-2xl group h-[600px] md:h-[800px]">
+                <img src="portada George.jpeg" alt="George Russell MSR" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-16 left-12 text-white max-w-2xl">
+                    <span class="text-msrGreen-500 font-bold uppercase tracking-[0.4em] text-xs mb-4 block">Portada del mes</span>
+                    <h2 class="text-6xl md:text-9xl font-vogue mb-6 leading-none">George Russell</h2>
+                    <p class="text-lg md:text-xl font-light opacity-80 mb-10 italic">"La elegancia es un equilibrio entre sencillez, pulcritud y confianza."</p>
+                    <button class="bg-white text-black py-4 px-12 rounded-full font-bold uppercase text-[11px] tracking-widest hover:bg-msrGreen-500 hover:text-white transition-all shadow-xl">
+                        Ver Editorial Completa
+                    </button>
+                </div>
+            </div>
+
+            <!-- Banners Secundarios -->
+            <div class="lg:col-span-4 flex flex-col gap-10">
+                <div class="bg-msrGreen-900 rounded-[2rem] p-12 text-white flex-1 flex flex-col justify-center relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <h4 class="text-4xl font-vogue mb-6 italic">Acceso VIP Digital</h4>
+                        <p class="text-msrGreen-100/60 text-sm mb-8 leading-relaxed">Suscríbete para recibir invitaciones exclusivas a los eventos más importantes de la temporada y acceso a galerías sin censura.</p>
+                        <a href="#" class="inline-flex items-center text-msrGreen-500 font-bold text-xs uppercase tracking-widest group-hover:translate-x-2 transition-transform">
+                            Más información
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-gray-50 border border-gray-100 rounded-[2rem] p-12 flex-1 flex flex-col justify-center">
+                    <h4 class="text-2xl font-vogue mb-2 text-gray-800">MSR Newsletter</h4>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-8">Tendencias directas a tu email</p>
+                    <form class="space-y-4">
+                        <input type="email" placeholder="Tu correo electrónico" class="w-full bg-white border border-gray-200 py-4 px-6 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-msrGreen-500 transition">
+                        <button class="w-full bg-msrGreen-900 text-white py-4 rounded-2xl font-bold text-[10px] uppercase tracking-widest hover:bg-black transition shadow-lg">Unirse al Syndicate</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE TALENTOS: CARRUSEL DINÁMICO -->
+    <section id="talentos" class="py-24 bg-white border-t border-gray-50">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div class="max-w-xl">
+                    <span class="text-msrGreen-600 font-bold uppercase tracking-[0.4em] text-[10px]">Casting & Talent</span>
+                    <h2 class="text-6xl font-vogue text-gray-900 mt-4 leading-tight">Nuestros<br>Talentos</h2>
+                </div>
+                <div class="flex gap-4 mt-10">
+                    <button onclick="scrollSlider('talentos-slider', -450)" class="p-4 border border-gray-100 rounded-full hover:bg-msrGreen-50 transition active:scale-95 shadow-sm">
+                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button onclick="scrollSlider('talentos-slider', 450)" class="p-4 border border-gray-100 rounded-full hover:bg-msrGreen-50 transition active:scale-95 shadow-sm">
+                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenedor del Carrusel -->
+            <div id="talentos-slider" class="flex gap-10 overflow-x-auto hide-scrollbar snap-x snap-mandatory scroll-smooth pb-12">
+                <!-- Se inyectan con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN COLECCIÓN: GALERÍA DE PRODUCTOS -->
+    <section id="coleccion" class="py-32 bg-msrGreen-900 text-white">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12">
+            <div class="text-center mb-24">
+                <h2 class="text-6xl font-vogue mb-6 italic">MSR Lookbook</h2>
+                <div class="w-24 h-1 bg-msrGreen-500 mx-auto rounded-full mb-6"></div>
+                <p class="text-msrGreen-100/40 font-bold uppercase tracking-[0.5em] text-xs">Curaduría Exclusiva 2025</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Ítem 1 -->
+                <div class="group cursor-pointer text-center">
+                    <div class="aspect-[4/5] overflow-hidden rounded-[2.5rem] mb-8 bg-msrGreen-800 shadow-2xl">
+                        <img src="pantalon sastre verde.webp" alt="Pantalón Sastre" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-85 group-hover:opacity-100">
+                    </div>
+                    <h3 class="font-vogue text-2xl mb-2">Pantalón Sastre</h3>
+                    <p class="text-msrGreen-500 text-[10px] font-bold uppercase tracking-widest">Edición Deep Emerald</p>
+                </div>
+                <!-- Ítem 2 -->
+                <div class="group cursor-pointer text-center">
+                    <div class="aspect-[4/5] overflow-hidden rounded-[2.5rem] mb-8 bg-msrGreen-800 shadow-2xl">
+                        <img src="abrigo minimalista blanco.webp" alt="Abrigo" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-85 group-hover:opacity-100">
+                    </div>
+                    <h3 class="font-vogue text-2xl mb-2">Abrigo Minimal</h3>
+                    <p class="text-msrGreen-500 text-[10px] font-bold uppercase tracking-widest">Pure Winter Series</p>
+                </div>
+                <!-- Ítem 3 -->
+                <div class="group cursor-pointer text-center">
+                    <div class="aspect-[4/5] overflow-hidden rounded-[2.5rem] mb-8 bg-msrGreen-800 shadow-2xl">
+                        <img src="vestido gala esmeralda.jpg" alt="Vestido" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-85 group-hover:opacity-100">
+                    </div>
+                    <h3 class="font-vogue text-2xl mb-2">Vestido de Gala</h3>
+                    <p class="text-msrGreen-500 text-[10px] font-bold uppercase tracking-widest">Alta Costura MSR</p>
+                </div>
+                <!-- Ítem 4 -->
+                <div class="group cursor-pointer text-center">
+                    <div class="aspect-[4/5] overflow-hidden rounded-[2.5rem] mb-8 bg-msrGreen-800 shadow-2xl">
+                        <img src="bolso tote cuero blanco.jpg" alt="Bolso" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-85 group-hover:opacity-100">
+                    </div>
+                    <h3 class="font-vogue text-2xl mb-2">Tote de Cuero</h3>
+                    <p class="text-msrGreen-500 text-[10px] font-bold uppercase tracking-widest">Accesorios Premium</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER: PIE DE PÁGINA FINAL -->
+    <footer id="contacto" class="bg-white py-24 px-6 md:px-12 border-t border-gray-50">
+        <div class="max-w-7xl mx-auto flex flex-col items-center">
+            <h2 class="text-7xl md:text-9xl text-gray-100 font-vogue font-bold tracking-[0.4em] mb-16 pointer-events-none">MSR</h2>
+            <div class="flex flex-wrap justify-center gap-12 mb-16 text-[11px] font-bold uppercase tracking-[0.3em] text-gray-400">
+                <a href="#" class="hover:text-msrGreen-900 transition-colors">Editorial</a>
+                <a href="#" class="hover:text-msrGreen-900 transition-colors">Agencia</a>
+                <a href="#" class="hover:text-msrGreen-900 transition-colors">Privacidad</a>
+                <a href="#" class="hover:text-msrGreen-900 transition-colors">Instagram</a>
+            </div>
+            <p class="text-[10px] text-gray-300 uppercase tracking-[0.2em] italic font-medium">
+                &copy; 2025 MSR Syndicate. Curaduría de talento y moda de alto impacto.
+            </p>
+        </div>
+    </footer>
+
+    <!-- MODAL DE PERFIL (INTERFAZ DINÁMICA) -->
+    <div id="bio-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-md hidden opacity-0 transition-all duration-500 p-4">
+        <div class="bg-white w-full max-w-6xl rounded-[3rem] overflow-hidden shadow-2xl relative transform scale-95 transition-all duration-500 flex flex-col md:flex-row h-[90vh] md:h-[750px]">
+            <!-- Cerrar Modal -->
+            <button onclick="closeModal()" class="absolute top-8 right-8 bg-black/5 hover:bg-black/10 p-4 rounded-full z-10 transition-colors">
+                <svg class="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            
+            <!-- Imagen en Modal -->
+            <div class="md:w-[48%] h-[45%] md:h-full bg-gray-100 relative">
+                <img id="modal-img" src="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent"></div>
+            </div>
+            
+            <!-- Información en Modal -->
+            <div class="md:w-[52%] p-10 md:p-20 overflow-y-auto flex flex-col">
+                <span class="text-msrGreen-600 font-bold uppercase tracking-[0.5em] text-[11px] mb-6">MSR Talent Syndicate</span>
+                <h3 id="modal-name" class="text-5xl md:text-7xl font-vogue text-gray-900 mb-10 leading-none">Nombre</h3>
+                <div class="w-16 h-1 bg-msrGreen-500 mb-10 rounded-full"></div>
+                
+                <div id="modal-text" class="text-gray-500 font-light leading-relaxed text-lg space-y-6">
+                    <!-- Bio generada -->
+                </div>
+
+                <div class="mt-auto pt-16">
+                    <button class="w-full md:w-auto bg-msrGreen-900 text-white px-12 py-5 rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-black transition-all shadow-xl">
+                        Ver Portfolio Completo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LÓGICA DE PROGRAMACIÓN (JavaScript) -->
+    <script>
+        /**
+         * Función para controlar el scroll horizontal de los sliders
+         */
+        function scrollSlider(id, offset) {
+            document.getElementById(id).scrollBy({ left: offset, behavior: 'smooth' });
+        }
+
+        /**
+         * BASE DE DATOS DE TALENTOS
+         * Centralización de información para fácil edición.
+         */
+        const talentos = [
+            {
+                name: "Inés Civit",
+                img: "inee.jpg",
+                bio: "Figura central del grupo K4OS, Inés representa la fusión perfecta entre la moda disruptiva y el talento musical. Su estética redefine el pop moderno en la región."
+            },
+            {
+                name: "Tau (K4OS)",
+                img: "TAU K4OS.jpg",
+                bio: "Innovación visual y audacia. Tau es el pilar creativo que empuja los límites de la moda urbana dentro del Syndicate."
+            },
+            {
+                name: "Lewis Hamilton",
+                img: "Lewis Hamilton 🤍.jpg",
+                bio: "Siete veces campeón del mundo e icono indiscutible de la moda global. Lewis utiliza cada paddock como una pasarela, fusionando deporte de élite y alta costura."
+            },
+            {
+                name: "Franco Colapinto",
+                img: "franco colapinto, f1, formula one, formula uno, magazine, male model, wiliams racing, driver.jpg",
+                bio: "La velocidad argentina con carisma internacional. Franco es la nueva promesa de Alpine y un rostro recurrente en las editoriales más sofisticadas."
+            },
+            {
+                name: "Carlos Sainz",
+                img: "carlos sainz.jpg",
+                bio: "El caballero de la pista. Carlos encarna la elegancia europea clásica con un toque de intensidad moderna, siendo un referente de estilo para el Syndicate."
+            },
+            {
+                name: "Zhou Guanyu",
+                img: "Zhou Guanyu.jpg",
+                bio: "Embajador de lujo y pionero. Zhou ha unido el mercado del lujo asiático con la velocidad de la F1, apareciendo en las portadas más influyentes de la moda."
+            },
+            {
+                name: "Alexandra Saint Mleux",
+                img: "alexandra saint mleux for meshki 2025_.jpg",
+                bio: "Musa del minimalismo y el arte. Alexandra representa la sofisticación silenciosa que define las nuevas tendencias de lujo contemporáneo."
+            },
+            {
+                name: "Lily Muni He",
+                img: "lily muni he.jpg",
+                bio: "Atleta profesional e icono de estilo. Lily rompe barreras entre el deporte de alto rendimiento y la estética editorial de alta gama."
+            },
+            {
+                name: "Magui Corceiro",
+                img: "Magui Corceiro.jpg",
+                bio: "Proyección internacional y versatilidad. Magui es una de las modelos más buscadas para representar la elegancia atemporal del Mediterráneo."
+            },
+            {
+                name: "Rebecca Donaldson",
+                img: "𝚁𝚎𝚋𝚎𝚌𝚌𝚊 𝙳𝚘𝚗𝚊𝚕𝚍𝚜𝚘𝚗 2022.jpg",
+                bio: "Estilo británico con alma moderna. Rebecca aporta una frescura única a cada campaña de joyería y moda en la que participa."
+            },
+            {
+                name: "Esteban Ocon",
+                img: "Esteban Ocon.jpg",
+                bio: "Refinamiento francés sobre ruedas. Esteban es conocido por su gusto impecable en sastrería, siendo un colaborador clave en nuestras colecciones."
+            },
+            {
+                name: "Daniel Ricciardo",
+                img: "descarga (17).jpg",
+                bio: "Vístete como el 'Honey Badger': Atrevido, auténtico y siempre con una sonrisa. ¡Haz que cada día sea tu mejor vuelta rápida!"
+            },
+            {
+                name: "Yuki Tsunoda",
+                img: "descarga (16).jpg",
+                bio: "Moda experimental capturada en su máxima expresión.Yuki Style: Rápido, Audaz, Imparable."
+            },
+            {
+                name: "Maia Reficco",
+                img: "descarga (15).jpg",
+                bio: "Presencia escénica e impacto visual. Un perfil clave en la narrativa estética de la temporada 2025."
+            },
+            {
+                name: "Kimi Antonelli",
+                img: "descarga (18).jpg",
+                bio: "La vanguardia de la generación Z. Cerrando nuestra selección con un perfil que encabeza las nuevas corrientes del pop.La velocidad se tiene o no se tiene. El estilo también."
+            }
+        ];
+
+        /**
+         * Genera el HTML de las tarjetas de talentos basándose en el array
+         */
+        function renderTalents() {
+            const container = document.getElementById('talentos-slider');
+            container.innerHTML = talentos.map((t, i) => `
+                <div onclick="openModal(${i})" class="snap-start shrink-0 w-[320px] md:w-[420px] group cursor-pointer talent-card">
+                    <div class="h-[550px] md:h-[650px] rounded-[3rem] overflow-hidden relative shadow-xl transition-all duration-700 group-hover:shadow-2xl">
+                        <img src="${t.img}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/10 to-transparent opacity-90 transition-opacity"></div>
+                        <div class="absolute bottom-12 left-12 text-white">
+                            <h3 class="font-vogue text-4xl md:text-5xl mb-3">${t.name}</h3>
+                            <div class="flex items-center space-x-3">
+                                <span class="w-6 h-[2px] bg-msrGreen-500 rounded-full"></span>
+                                <p class="text-[11px] uppercase tracking-[0.4em] font-bold text-msrGreen-500">Biografía</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Control de Modales: Abrir y Cerrar con animaciones
+         */
+        const modal = document.getElementById('bio-modal');
+        function openModal(i) {
+            const t = talentos[i];
+            document.getElementById('modal-img').src = t.img;
+            document.getElementById('modal-name').innerText = t.name;
+            document.getElementById('modal-text').innerText = t.bio;
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.children[0].classList.remove('scale-95');
+            }, 10);
+            document.body.classList.add('modal-active');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modal.children[0].classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.classList.remove('modal-active');
+            }, 500);
+        }
+
+        // Ejecutar renderizado al cargar la página
+        document.addEventListener('DOMContentLoaded', renderTalents);
+    </script>
+</body>
+</html>
